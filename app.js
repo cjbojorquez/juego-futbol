@@ -21,26 +21,40 @@ const CONFIG = {
     ]
 };
 
+let listaJugadoresMezclada = []; // Aquí guardaremos la lista con orden aleatorio
 let indiceActual = 0;
 let bloquesOcultos = [];
-const TOTAL_BLOQUES = 16; // Cuadrícula de 4x4
+const TOTAL_BLOQUES = 25; 
 
 const contenedorImagen = document.getElementById("contenedor-imagen");
 const btnRevelarPoco = document.getElementById("btn-poco");
 const btnRevelarTodo = document.getElementById("btn-todo");
 const btnSiguiente = document.getElementById("btn-siguiente");
+const btnReiniciar = document.getElementById("btn-reiniciar");
 const mensajeNombre = document.getElementById("mensaje-nombre");
 
-// Inicializar el juego
-function iniciarJuego() {
+// Función matemática para mezclar un array de forma aleatoria (Algoritmo Fisher-Yates)
+function mezclarArray(array) {
+    let arrayCopia = [...array]; // Clonamos el array original para no modificarlo permanente
+    for (let i = arrayCopia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arrayCopia[i], arrayCopia[j]] = [arrayCopia[j], arrayCopia[i]];
+    }
+    return arrayCopia;
+}
+
+// Inicializar / Reiniciar el juego por completo
+function reiniciarJuego() {
     indiceActual = 0;
+    // Mezclamos la lista de jugadores para que cada partida sea distinta
+    listaJugadoresMezclada = mezclarArray(CONFIG.jugadores); 
     cargarJugador(indiceActual);
 }
 
-// Cargar un jugador a la vez
+// Cargar un jugador a la vez basado en la lista mezclada
 function cargarJugador(indice) {
-    if (indice >= CONFIG.jugadores.length) {
-        alert("¡Has terminado todos los jugadores!");
+    if (indice >= listaJugadoresMezclada.length) {
+        alert("¡Has terminado todos los jugadores disponibles! Haz clic en Reiniciar.");
         return;
     }
 
@@ -51,7 +65,7 @@ function cargarJugador(indice) {
     btnSiguiente.style.display = "none";
     bloquesOcultos = [];
 
-    const jugador = CONFIG.jugadores[indice];
+    const jugador = listaJugadoresMezclada[indice];
 
     // Crear la imagen de fondo
     const img = document.createElement("img");
@@ -72,15 +86,12 @@ function cargarJugador(indice) {
 function revelarUnPoco() {
     if (bloquesOcultos.length === 0) return;
 
-    // Seleccionar un índice al azar de los bloques que quedan
     const indiceAleatorio = Math.floor(Math.random() * bloquesOcultos.length);
     const bloqueParaEliminar = bloquesOcultos[indiceAleatorio];
 
-    // Animación de desaparición y remover del DOM
     bloqueParaEliminar.style.opacity = "0";
     setTimeout(() => bloqueParaEliminar.remove(), 300);
 
-    // Quitarlo de nuestro array de control
     bloquesOcultos.splice(indiceAleatorio, 1);
 }
 
@@ -88,13 +99,11 @@ function revelarUnPoco() {
 function revelarTodo() {
     bloquesOcultos.forEach(bloque => bloque.remove());
     bloquesOcultos = [];
-
-    // Mostrar el nombre del jugador
-    const jugador = CONFIG.jugadores[indiceActual];
+    
+    const jugador = listaJugadoresMezclada[indiceActual];
     mensajeNombre.textContent = `¡Es ${jugador.nombre}!`;
     mensajeNombre.style.display = "block";
-
-    // Mostrar botón para ir al siguiente
+    
     btnSiguiente.style.display = "inline-block";
 }
 
@@ -108,6 +117,7 @@ function siguienteJugador() {
 btnRevelarPoco.addEventListener("click", revelarUnPoco);
 btnRevelarTodo.addEventListener("click", revelarTodo);
 btnSiguiente.addEventListener("click", siguienteJugador);
+btnReiniciar.addEventListener("click", reiniciarJuego); // Evento para el nuevo botón
 
-// Arrancar al cargar la página
-window.onload = iniciarJuego;
+// Arrancar al cargar la página llamando a reiniciarJuego
+window.onload = reiniciarJuego;

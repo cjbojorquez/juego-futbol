@@ -29,8 +29,8 @@ body {
     
     /* Creamos una cuadrícula de 4 columnas y 4 filas automáticamente */
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
 }
 
 /* La imagen de fondo ocupa todo el contenedor */
@@ -67,6 +67,14 @@ body {
     background-color: #38bdf8;
     color: #0f172a;
     transition: background 0.2s;
+}
+
+.btn-warning {
+    background-color: #f59e0b;
+    color: #0f172a;
+}
+.btn-warning:hover {
+    background-color: #fbbf24;
 }
 
 .btn:hover { background-color: #7dd3fc; }
