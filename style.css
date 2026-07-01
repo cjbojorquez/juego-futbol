@@ -1,0 +1,76 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1e293b;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #0f172a;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* El contenedor mide 400x400 (puedes cambiarlo) */
+.grid-imagen {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 20px auto;
+    border: 4px solid #38bdf8;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    /* Creamos una cuadrícula de 4 columnas y 4 filas automáticamente */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+/* La imagen de fondo ocupa todo el contenedor */
+.grid-imagen img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Los bloques que tapan la imagen */
+.bloque-oculto {
+    background-color: #334155; /* Color gris que tapa */
+    border: 1px solid #1e293b; /* Líneas divisorias */
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.controles {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0 10px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    transition: background 0.2s;
+}
+
+.btn:hover { background-color: #7dd3fc; }
+.btn-danger { background-color: #ef4444; color: white; }
+.btn-danger:hover { background-color: #f87171; }
+.btn-success { background-color: #22c55e; color: white; }
+.btn-success:hover { background-color: #4ade80; }
